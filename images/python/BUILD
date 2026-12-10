@@ -52,7 +52,7 @@ _DEBIAN_MINOR_VERSIONS = python_minor_versions("debian")
 _VEX_STATEMENTS = {
     "3.12": [
         vex_statement(
-            expires = "2026-11-30",
+            expires = "2027-01-31",
             impact_statement = "CVE-2026-14534 is in fickling, a PyPI package that inspects pickle payloads, and is filed against python3.12 by the distro tracker. The image carries CPython and its standard library only; fickling is not installed.",
             justification = "vulnerable_code_not_present",
             products = ["pkg:oci/python"],

@@ -2,26 +2,26 @@
   "schema_version": 1,
   "repo": {
     "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird",
-    "revision": "1795724416",
-    "repomd_sha256": "1010d5374e26cee7d72c1f60fbdb8911acbbbee12d70366f76958cd6d9aa61fa"
+    "revision": "1796915589",
+    "repomd_sha256": "826cefcf9f5b640a6889695a9322a0b1a65c0cfccbee44a24fcaef20ecc1e2f9"
   },
   "packages": {
     "audit-libs": {
       "aarch64": {
-        "version": "4.2.1-2.1.hum1",
-        "sha256": "e648fb62c53cb68b38972265d5f0688e43b427dfc3478fffa3bd119f9658b879",
-        "path": "aarch64/Packages/a/audit-libs-4.2.1-2.1.hum1.aarch64.rpm",
-        "size": 152852,
+        "version": "4.2.2-2.hum1",
+        "sha256": "94f8b92ec67a0545d555d5dafde9672ad429771e5254622236fd7d64e1a5dcd5",
+        "path": "aarch64/Packages/a/audit-libs-4.2.2-2.hum1.aarch64.rpm",
+        "size": 157950,
         "license": "LGPL-2.0-or-later",
-        "upstream": "audit-4.2.1-2.1.hum1.src.rpm"
+        "upstream": "audit-4.2.2-2.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "4.2.1-2.1.hum1",
-        "sha256": "b99b13666c2bc1b6fc112e701ba38563babbc49e627756c81b50dabb532fc4c2",
-        "path": "x86_64/Packages/a/audit-libs-4.2.1-2.1.hum1.x86_64.rpm",
-        "size": 154535,
+        "version": "4.2.2-2.hum1",
+        "sha256": "3cd4548b7a3df79a463fa08b6829a19240120668cefde55cbe3eb6f0e5846b36",
+        "path": "x86_64/Packages/a/audit-libs-4.2.2-2.hum1.x86_64.rpm",
+        "size": 160077,
         "license": "LGPL-2.0-or-later",
-        "upstream": "audit-4.2.1-2.1.hum1.src.rpm"
+        "upstream": "audit-4.2.2-2.hum1.src.rpm"
       }
     },
     "bash": {
@@ -44,38 +44,38 @@
     },
     "busybox": {
       "aarch64": {
-        "version": "1:1.38.0-1.hum1",
-        "sha256": "197feca54c7475d156b8707a7079744f2f89aa6be9810687b5675bf2a6f67481",
-        "path": "aarch64/Packages/b/busybox-1.38.0-1.hum1.aarch64.rpm",
-        "size": 837094,
+        "version": "1:1.38.0-1.1.hum1",
+        "sha256": "e6eb47f25c27e62bd090cd57e3c221e00efdbf7d9f12ed5df28fc9d89841282b",
+        "path": "aarch64/Packages/b/busybox-1.38.0-1.1.hum1.aarch64.rpm",
+        "size": 837159,
         "license": "GPL-2.0-only",
-        "upstream": "busybox-1.38.0-1.hum1.src.rpm"
+        "upstream": "busybox-1.38.0-1.1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "1:1.38.0-1.hum1",
-        "sha256": "e7fc313b9c4fdaa6e4fc92c578d1208fb70245ec7f0c0aca20e807a13bca0615",
-        "path": "x86_64/Packages/b/busybox-1.38.0-1.hum1.x86_64.rpm",
-        "size": 827863,
+        "version": "1:1.38.0-1.1.hum1",
+        "sha256": "9f65c4166dc28f9cfd59f547448b9315ab594c6c4d4b9f10be1808bc915db2d9",
+        "path": "x86_64/Packages/b/busybox-1.38.0-1.1.hum1.x86_64.rpm",
+        "size": 827803,
         "license": "GPL-2.0-only",
-        "upstream": "busybox-1.38.0-1.hum1.src.rpm"
+        "upstream": "busybox-1.38.0-1.1.hum1.src.rpm"
       }
     },
     "bzip2-libs": {
       "aarch64": {
-        "version": "1.0.8-25.hum1",
-        "sha256": "5e7bd0b30919ba2e3e02a03574a4a8497b2ad961b5424ee6211cff9686dfa7eb",
-        "path": "aarch64/Packages/b/bzip2-libs-1.0.8-25.hum1.aarch64.rpm",
-        "size": 48431,
+        "version": "1.0.8-26.hum1",
+        "sha256": "263dc4cd247ebea3987ef5c9ea072e6d18f87e113c0398a2103b2ae2fbe7925f",
+        "path": "aarch64/Packages/b/bzip2-libs-1.0.8-26.hum1.aarch64.rpm",
+        "size": 48527,
         "license": "BSD-4-Clause",
-        "upstream": "bzip2-1.0.8-25.hum1.src.rpm"
+        "upstream": "bzip2-1.0.8-26.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "1.0.8-25.hum1",
-        "sha256": "f0c22a8e2eaa3798393d6b064e6daa86541e5505b02d4982c91e42e12e2568c9",
-        "path": "x86_64/Packages/b/bzip2-libs-1.0.8-25.hum1.x86_64.rpm",
-        "size": 50724,
+        "version": "1.0.8-26.hum1",
+        "sha256": "f1261884e123c11715adfba55ed86c3eb471093e93069db01c9eba46d8cb176f",
+        "path": "x86_64/Packages/b/bzip2-libs-1.0.8-26.hum1.x86_64.rpm",
+        "size": 50825,
         "license": "BSD-4-Clause",
-        "upstream": "bzip2-1.0.8-25.hum1.src.rpm"
+        "upstream": "bzip2-1.0.8-26.hum1.src.rpm"
       }
     },
     "ca-certificates": {
@@ -146,20 +146,20 @@
     },
     "expat": {
       "aarch64": {
-        "version": "2.11.0-0.1.hum1",
-        "sha256": "43bfef85f55c8b2ed8f31bf59a2af1dc85e7c568cda13d1b0d2d9bbfaa158e02",
-        "path": "aarch64/Packages/e/expat-2.11.0-0.1.hum1.aarch64.rpm",
-        "size": 147601,
+        "version": "2.11.0-0.3.hum1",
+        "sha256": "5c42deb144b56bd11917808a0b655656f8abd34fc1e3618a473722bba0f852c9",
+        "path": "aarch64/Packages/e/expat-2.11.0-0.3.hum1.aarch64.rpm",
+        "size": 147333,
         "license": "MIT",
-        "upstream": "expat-2.11.0-0.1.hum1.src.rpm"
+        "upstream": "expat-2.11.0-0.3.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.11.0-0.1.hum1",
-        "sha256": "de1727dc9018a322eb9bb643dfa0b184c315fc81dfea5aeef469e589762a8684",
-        "path": "x86_64/Packages/e/expat-2.11.0-0.1.hum1.x86_64.rpm",
-        "size": 154584,
+        "version": "2.11.0-0.3.hum1",
+        "sha256": "7d00c49cd66de1ce53927c95c8d9246951aba34ac6e62ee09ea101d065023187",
+        "path": "x86_64/Packages/e/expat-2.11.0-0.3.hum1.x86_64.rpm",
+        "size": 154502,
         "license": "MIT",
-        "upstream": "expat-2.11.0-0.1.hum1.src.rpm"
+        "upstream": "expat-2.11.0-0.3.hum1.src.rpm"
       }
     },
     "filesystem": {
@@ -210,56 +210,56 @@
     },
     "glibc": {
       "aarch64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "3262e535b85e8b504b3ae5edd67a43458ab3bdc73a02958f61e43dc2f7b82171",
-        "path": "aarch64/Packages/g/glibc-2.43-9.5.hum1.aarch64.rpm",
-        "size": 2065373,
+        "version": "2.43-9.7.hum1",
+        "sha256": "b4374a8c5037d145b718db57b85382759987ab01db6a3d7d37bcdcda43aeab0c",
+        "path": "aarch64/Packages/g/glibc-2.43-9.7.hum1.aarch64.rpm",
+        "size": 2065843,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "8f145ca1a49cd24f36fe2dd7f0146ce6f70803a1ea68d99d4f806027e55a0188",
-        "path": "x86_64/Packages/g/glibc-2.43-9.5.hum1.x86_64.rpm",
-        "size": 2507070,
+        "version": "2.43-9.7.hum1",
+        "sha256": "828d655bfd1100bb3880ae782f9fd294ef8016d59741987c88b29963a8640234",
+        "path": "x86_64/Packages/g/glibc-2.43-9.7.hum1.x86_64.rpm",
+        "size": 2507353,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       }
     },
     "glibc-all-langpacks": {
       "aarch64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "0c0085913c13550336be4a868390242da2be126bfbfe6372f5918f1233c369a5",
-        "path": "aarch64/Packages/g/glibc-all-langpacks-2.43-9.5.hum1.aarch64.rpm",
-        "size": 18420135,
+        "version": "2.43-9.7.hum1",
+        "sha256": "b82242b3863841bbb6c2d580ac2656db0dd4745c63bc8a5e771640ef0a872f8f",
+        "path": "aarch64/Packages/g/glibc-all-langpacks-2.43-9.7.hum1.aarch64.rpm",
+        "size": 18420159,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "2be2672860c6c11d4a9d4f819b643c7db51c752b74a8f35df7c2084a7b16db75",
-        "path": "x86_64/Packages/g/glibc-all-langpacks-2.43-9.5.hum1.x86_64.rpm",
-        "size": 18420163,
+        "version": "2.43-9.7.hum1",
+        "sha256": "4be16cdf7f78834ec4ad3542e7c9f60f07974b4a8ddfaeb8e4968ca615bc166f",
+        "path": "x86_64/Packages/g/glibc-all-langpacks-2.43-9.7.hum1.x86_64.rpm",
+        "size": 18420187,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       }
     },
     "glibc-common": {
       "aarch64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "7fb6f0b8bf194e6c18c9cb7254c4bf0b72c72a09690afdfacb85f3f15ae49046",
-        "path": "aarch64/Packages/g/glibc-common-2.43-9.5.hum1.aarch64.rpm",
-        "size": 379125,
+        "version": "2.43-9.7.hum1",
+        "sha256": "d24a87411a11a7ca92f5d0f62f285c7fe8601a8064945e83a08c1b795ea19a99",
+        "path": "aarch64/Packages/g/glibc-common-2.43-9.7.hum1.aarch64.rpm",
+        "size": 379142,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.5.hum1",
-        "sha256": "f19d2b52dba7531bab296047b1fc9cdaa64b95bda14bd8c130d3ad9e7b21b170",
-        "path": "x86_64/Packages/g/glibc-common-2.43-9.5.hum1.x86_64.rpm",
-        "size": 394520,
+        "version": "2.43-9.7.hum1",
+        "sha256": "c6dfd226e2d6a8cc7e91d60c1c6f6e4ff1865ac83256ea70e9d0478079f74ec9",
+        "path": "x86_64/Packages/g/glibc-common-2.43-9.7.hum1.x86_64.rpm",
+        "size": 394705,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.5.hum1.src.rpm"
+        "upstream": "glibc-2.43-9.7.hum1.src.rpm"
       }
     },
     "gmp": {
@@ -436,20 +436,20 @@
     },
     "libcap-ng": {
       "aarch64": {
-        "version": "0.9.6-1.1.hum1",
-        "sha256": "0780d7279e18dd5318e1ae12a7070000330067bb667ad606b66da43bda5b36c4",
-        "path": "aarch64/Packages/l/libcap-ng-0.9.6-1.1.hum1.aarch64.rpm",
-        "size": 42260,
+        "version": "1.0-1.hum1",
+        "sha256": "f42a186b9ca69661d3e63ecb718bb43daa487c9fb861ae0a70d2101c85858bb4",
+        "path": "aarch64/Packages/l/libcap-ng-1.0-1.hum1.aarch64.rpm",
+        "size": 43004,
         "license": "LGPL-2.0-or-later",
-        "upstream": "libcap-ng-0.9.6-1.1.hum1.src.rpm"
+        "upstream": "libcap-ng-1.0-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "0.9.6-1.1.hum1",
-        "sha256": "3098c3479753f24c2fbdd4634735890b95d66a00df16257d5a09b7feb16fa985",
-        "path": "x86_64/Packages/l/libcap-ng-0.9.6-1.1.hum1.x86_64.rpm",
-        "size": 41911,
+        "version": "1.0-1.hum1",
+        "sha256": "b1e0dba21669a46eddb6c3c3048113655e3893315501c55ff67db3bf913ab357",
+        "path": "x86_64/Packages/l/libcap-ng-1.0-1.hum1.x86_64.rpm",
+        "size": 42912,
         "license": "LGPL-2.0-or-later",
-        "upstream": "libcap-ng-0.9.6-1.1.hum1.src.rpm"
+        "upstream": "libcap-ng-1.0-1.hum1.src.rpm"
       }
     },
     "libcom_err": {
@@ -562,38 +562,38 @@
     },
     "libselinux": {
       "aarch64": {
-        "version": "3.11-5.1.hum1",
-        "sha256": "c1d14547866d3b0b49958b90843269836e3963a01055219f2aed6c91116618fd",
-        "path": "aarch64/Packages/l/libselinux-3.11-5.1.hum1.aarch64.rpm",
-        "size": 106014,
+        "version": "3.12-1.hum1",
+        "sha256": "f25b7fdfd1f79a32fc452cf64adec3b4976fa0527628a6f20f6e6239a62945a5",
+        "path": "aarch64/Packages/l/libselinux-3.12-1.hum1.aarch64.rpm",
+        "size": 111574,
         "license": "LicenseRef-Fedora-Public-Domain",
-        "upstream": "libselinux-3.11-5.1.hum1.src.rpm"
+        "upstream": "libselinux-3.12-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.11-5.1.hum1",
-        "sha256": "f594500dcd178800bb07dce68404625f1573b32d56f533d296c64922c1dca1b5",
-        "path": "x86_64/Packages/l/libselinux-3.11-5.1.hum1.x86_64.rpm",
-        "size": 110621,
+        "version": "3.12-1.hum1",
+        "sha256": "53a43c27b7ac69aea797542467413466f70449a2c1f3d28a4235dfa3b399981d",
+        "path": "x86_64/Packages/l/libselinux-3.12-1.hum1.x86_64.rpm",
+        "size": 116544,
         "license": "LicenseRef-Fedora-Public-Domain",
-        "upstream": "libselinux-3.11-5.1.hum1.src.rpm"
+        "upstream": "libselinux-3.12-1.hum1.src.rpm"
       }
     },
     "libsepol": {
       "aarch64": {
-        "version": "3.11-2.1.hum1",
-        "sha256": "33b2c78880a65ea5add9cd15c93551c47f4f9e534d56a36140efba88055c81ab",
-        "path": "aarch64/Packages/l/libsepol-3.11-2.1.hum1.aarch64.rpm",
-        "size": 338606,
+        "version": "3.12-1.hum1",
+        "sha256": "190b62b9dd20ebaca144d490ea9dc6dbdb0845909f65c5219ff8988cd1d3e2ca",
+        "path": "aarch64/Packages/l/libsepol-3.12-1.hum1.aarch64.rpm",
+        "size": 335368,
         "license": "LGPL-2.1-or-later",
-        "upstream": "libsepol-3.11-2.1.hum1.src.rpm"
+        "upstream": "libsepol-3.12-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.11-2.1.hum1",
-        "sha256": "2676ec9fb8070fb3134fdf9a93f294164d278e0989aa54363d1b50e6c45103e6",
-        "path": "x86_64/Packages/l/libsepol-3.11-2.1.hum1.x86_64.rpm",
-        "size": 378874,
+        "version": "3.12-1.hum1",
+        "sha256": "14ac5a835cb1ebfc3794f09105f981f1f7949e5ba428e3a3719c7d347c26f334",
+        "path": "x86_64/Packages/l/libsepol-3.12-1.hum1.x86_64.rpm",
+        "size": 375549,
         "license": "LGPL-2.1-or-later",
-        "upstream": "libsepol-3.11-2.1.hum1.src.rpm"
+        "upstream": "libsepol-3.12-1.hum1.src.rpm"
       }
     },
     "libstdc++": {
@@ -616,12 +616,12 @@
     },
     "libtasn1": {
       "x86_64": {
-        "version": "4.21.0-2.1.hum1",
-        "sha256": "a735f059055d00e53d11ca8d72dcf51b7d07da6d088056f0f68100c70583a2ae",
-        "path": "x86_64/Packages/l/libtasn1-4.21.0-2.1.hum1.x86_64.rpm",
-        "size": 83233,
+        "version": "4.21.0-4.hum1",
+        "sha256": "efa7183b31455a5c206115f442a241f7d04968d42f1fa8e5ec46388c6da822b4",
+        "path": "x86_64/Packages/l/libtasn1-4.21.0-4.hum1.x86_64.rpm",
+        "size": 83208,
         "license": "GPL-3.0-or-later AND LGPL-2.1-or-later",
-        "upstream": "libtasn1-4.21.0-2.1.hum1.src.rpm"
+        "upstream": "libtasn1-4.21.0-4.hum1.src.rpm"
       }
     },
     "libtirpc": {
@@ -808,20 +808,20 @@
     },
     "openssl-libs": {
       "aarch64": {
-        "version": "1:3.5.9-0.5.hum1",
-        "sha256": "ab4dbea1934790ad4b12f91bb0d548b5f5177e33e09d4384453e36a6695fb407",
-        "path": "aarch64/Packages/o/openssl-libs-3.5.9-0.5.hum1.aarch64.rpm",
-        "size": 2249107,
+        "version": "1:3.5.10-0.1.hum1",
+        "sha256": "fb8d7dbde92be980d282f0d46242e094d34f4d8062c8f45f9e59bae00b8b01af",
+        "path": "aarch64/Packages/o/openssl-libs-3.5.10-0.1.hum1.aarch64.rpm",
+        "size": 2253310,
         "license": "Apache-2.0",
-        "upstream": "openssl-3.5.9-0.5.hum1.src.rpm"
+        "upstream": "openssl-3.5.10-0.1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "1:3.5.9-0.5.hum1",
-        "sha256": "7bc2dfb29508b71314586726eff5a57c96db817fdc176d444b7e8e6dbb25c1be",
-        "path": "x86_64/Packages/o/openssl-libs-3.5.9-0.5.hum1.x86_64.rpm",
-        "size": 2486157,
+        "version": "1:3.5.10-0.1.hum1",
+        "sha256": "3b86a9a8f37f7d6fa5a2db1ba42e60ae701e5c07b0fe1c817651883564b75f60",
+        "path": "x86_64/Packages/o/openssl-libs-3.5.10-0.1.hum1.x86_64.rpm",
+        "size": 2488971,
         "license": "Apache-2.0",
-        "upstream": "openssl-3.5.9-0.5.hum1.src.rpm"
+        "upstream": "openssl-3.5.10-0.1.hum1.src.rpm"
       }
     },
     "p11-kit": {
@@ -846,20 +846,20 @@
     },
     "pam-libs": {
       "aarch64": {
-        "version": "1.7.2-4.1.hum1",
-        "sha256": "90553568b2bb170bd1b5a1409adf6b085c7a1a12587c40cf45599b3551824844",
-        "path": "aarch64/Packages/p/pam-libs-1.7.2-4.1.hum1.aarch64.rpm",
-        "size": 65212,
+        "version": "1.7.2-4.2.hum1",
+        "sha256": "837af397732a5bee494df5861da3fc1c0ee2fcc06d4458f914c0bd385f673c34",
+        "path": "aarch64/Packages/p/pam-libs-1.7.2-4.2.hum1.aarch64.rpm",
+        "size": 65017,
         "license": "BSD-3-Clause AND GPL-2.0-or-later",
-        "upstream": "pam-1.7.2-4.1.hum1.src.rpm"
+        "upstream": "pam-1.7.2-4.2.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "1.7.2-4.1.hum1",
-        "sha256": "cc8568d9942ba862c98b01d095036f4f690673064642a5966599a827ffaadaff",
-        "path": "x86_64/Packages/p/pam-libs-1.7.2-4.1.hum1.x86_64.rpm",
-        "size": 67406,
+        "version": "1.7.2-4.2.hum1",
+        "sha256": "710dbd83e02192524cc490b3c392c3a6af4da8b00ea99fc7b3a246897e0be49f",
+        "path": "x86_64/Packages/p/pam-libs-1.7.2-4.2.hum1.x86_64.rpm",
+        "size": 67182,
         "license": "BSD-3-Clause AND GPL-2.0-or-later",
-        "upstream": "pam-1.7.2-4.1.hum1.src.rpm"
+        "upstream": "pam-1.7.2-4.2.hum1.src.rpm"
       }
     },
     "pcre2": {
@@ -890,168 +890,148 @@
         "upstream": "pcre2-10.49-1.hum1.src.rpm"
       }
     },
-    "python-pip-wheel": {
-      "noarch": {
-        "version": "26.3-1.hum1",
-        "sha256": "1abea128dd56b6b4dd5be1c258c8d800d3fb47d57644e943b48d397edbe892b4",
-        "path": "x86_64/Packages/p/python-pip-wheel-26.3-1.hum1.noarch.rpm",
-        "size": 1375972,
-        "license": "MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0 AND (Apache-2.0 OR BSD-2-Clause)",
-        "upstream": "python-pip-26.3-1.hum1.src.rpm"
-      }
-    },
-    "python-setuptools-wheel": {
-      "noarch": {
-        "version": "83.0.0-4.hum1",
-        "sha256": "7590bfdfe89c4dbb792f60c553ca49e2bf63131374a435c7b642f3ef35a7bc9f",
-        "path": "x86_64/Packages/p/python-setuptools-wheel-83.0.0-4.hum1.noarch.rpm",
-        "size": 912376,
-        "license": "MIT AND Apache-2.0 AND (BSD-2-Clause OR Apache-2.0) AND LGPL-3.0-only",
-        "upstream": "python-setuptools-83.0.0-4.hum1.src.rpm"
-      }
-    },
     "python3": {
       "aarch64": {
-        "version": "3.14.10-2.1.hum1",
-        "sha256": "9a15c308bbf8bc72f860b895f342b04c976f60b6556633ba5effb6cb99039e00",
-        "path": "aarch64/Packages/p/python3-3.14.10-2.1.hum1.aarch64.rpm",
-        "size": 36956,
+        "version": "3.14.10-2.2.hum1",
+        "sha256": "1965bc61dec8f91f2f924e43546c1d471cff2f447ca8e108c2e78fb5dcaf4858",
+        "path": "aarch64/Packages/p/python3-3.14.10-2.2.hum1.aarch64.rpm",
+        "size": 36958,
         "license": "Python-2.0.1",
-        "upstream": "python3.14-3.14.10-2.1.hum1.src.rpm"
+        "upstream": "python3.14-3.14.10-2.2.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.14.10-2.1.hum1",
-        "sha256": "c92874925069e580f43c90bc8dcfb92b82947b3b7b6869436a6aea7a2a596186",
-        "path": "x86_64/Packages/p/python3-3.14.10-2.1.hum1.x86_64.rpm",
-        "size": 36717,
+        "version": "3.14.10-2.2.hum1",
+        "sha256": "85b6368d410df32f251b7c3c1f899a5aa2ca0ca324a0d027c639da4478a28c54",
+        "path": "x86_64/Packages/p/python3-3.14.10-2.2.hum1.x86_64.rpm",
+        "size": 36715,
         "license": "Python-2.0.1",
-        "upstream": "python3.14-3.14.10-2.1.hum1.src.rpm"
+        "upstream": "python3.14-3.14.10-2.2.hum1.src.rpm"
       }
     },
     "python3-libs": {
       "aarch64": {
-        "version": "3.14.10-2.1.hum1",
-        "sha256": "ce63ecf2128ebbaee63d79da03276be5c124b0548494d7a5c7cd322ef30c09a5",
-        "path": "aarch64/Packages/p/python3-libs-3.14.10-2.1.hum1.aarch64.rpm",
-        "size": 10524551,
+        "version": "3.14.10-2.2.hum1",
+        "sha256": "ee34f966ed244573afd053f379319ff94d59f09e74833197862a0498f8e51071",
+        "path": "aarch64/Packages/p/python3-libs-3.14.10-2.2.hum1.aarch64.rpm",
+        "size": 10526240,
         "license": "Python-2.0.1 AND MIT AND BSD-3-Clause AND MIT-CMU AND HPND-SMC AND BSD-2-Clause AND dtoa AND Unicode-3.0",
-        "upstream": "python3.14-3.14.10-2.1.hum1.src.rpm"
+        "upstream": "python3.14-3.14.10-2.2.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.14.10-2.1.hum1",
-        "sha256": "e5a81fbd3c462b66dda1c880d92c2d9babde15692242b8d2b4f830ba4cade005",
-        "path": "x86_64/Packages/p/python3-libs-3.14.10-2.1.hum1.x86_64.rpm",
-        "size": 10778832,
+        "version": "3.14.10-2.2.hum1",
+        "sha256": "daf4c5437ce53b261c3fd23aa841624d363d712ea7aefd026feca98c73c59146",
+        "path": "x86_64/Packages/p/python3-libs-3.14.10-2.2.hum1.x86_64.rpm",
+        "size": 10778151,
         "license": "Python-2.0.1 AND MIT AND BSD-3-Clause AND MIT-CMU AND HPND-SMC AND BSD-2-Clause AND dtoa AND Unicode-3.0",
-        "upstream": "python3.14-3.14.10-2.1.hum1.src.rpm"
+        "upstream": "python3.14-3.14.10-2.2.hum1.src.rpm"
       }
     },
     "python3.11": {
       "aarch64": {
-        "version": "3.11.18-1.5.hum1",
-        "sha256": "28308bcf9b88dc7d5da1ae051eda6ebe6a440603e327d8c2db29b2afe82c61d0",
-        "path": "aarch64/Packages/p/python3.11-3.11.18-1.5.hum1.aarch64.rpm",
-        "size": 33344,
+        "version": "3.11.18-1.7.hum1",
+        "sha256": "86fb4ab54beb5c5f14fec3936a1b946f0d886026ae6738ff708227fe8c110a1e",
+        "path": "aarch64/Packages/p/python3.11-3.11.18-1.7.hum1.aarch64.rpm",
+        "size": 33722,
         "license": "Python-2.0.1",
-        "upstream": "python3.11-3.11.18-1.5.hum1.src.rpm"
+        "upstream": "python3.11-3.11.18-1.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.11.18-1.5.hum1",
-        "sha256": "f564c24085d904dbb44f99358cac5ed79f7ce427eb3a9295873bba84b2d8899c",
-        "path": "x86_64/Packages/p/python3.11-3.11.18-1.5.hum1.x86_64.rpm",
-        "size": 33142,
+        "version": "3.11.18-1.7.hum1",
+        "sha256": "040088efceabc2733b4c54f432cf5a3aa3159a164b9651f21588fc55925b7f4f",
+        "path": "x86_64/Packages/p/python3.11-3.11.18-1.7.hum1.x86_64.rpm",
+        "size": 33507,
         "license": "Python-2.0.1",
-        "upstream": "python3.11-3.11.18-1.5.hum1.src.rpm"
+        "upstream": "python3.11-3.11.18-1.7.hum1.src.rpm"
       }
     },
     "python3.11-libs": {
       "aarch64": {
-        "version": "3.11.18-1.5.hum1",
-        "sha256": "ad3cc4f540bdd064382ad1628d76930ca5a25060e58048d0ad918375065502c2",
-        "path": "aarch64/Packages/p/python3.11-libs-3.11.18-1.5.hum1.aarch64.rpm",
-        "size": 10208426,
+        "version": "3.11.18-1.7.hum1",
+        "sha256": "ee2298e08865378b540bca4b6b9d91d448b730a8e756e3ccabe8a33b285708f7",
+        "path": "aarch64/Packages/p/python3.11-libs-3.11.18-1.7.hum1.aarch64.rpm",
+        "size": 10209025,
         "license": "Python-2.0.1 AND CC0-1.0",
-        "upstream": "python3.11-3.11.18-1.5.hum1.src.rpm"
+        "upstream": "python3.11-3.11.18-1.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.11.18-1.5.hum1",
-        "sha256": "667fc4a5ece2cc03b887c81fd73408d3e98e24b79a3959a220a711e287db2fea",
-        "path": "x86_64/Packages/p/python3.11-libs-3.11.18-1.5.hum1.x86_64.rpm",
-        "size": 10428246,
+        "version": "3.11.18-1.7.hum1",
+        "sha256": "d72b8f9cf417e217c4bbd2fbb356ad0a3e6bfb7f10f5cfcd1d74e5eaf5dc1971",
+        "path": "x86_64/Packages/p/python3.11-libs-3.11.18-1.7.hum1.x86_64.rpm",
+        "size": 10428259,
         "license": "Python-2.0.1 AND CC0-1.0",
-        "upstream": "python3.11-3.11.18-1.5.hum1.src.rpm"
+        "upstream": "python3.11-3.11.18-1.7.hum1.src.rpm"
       }
     },
     "python3.12": {
       "aarch64": {
-        "version": "3.12.16-2.4.hum1",
-        "sha256": "e9bb53432a0758cf5e729ce39bdb57d850cffc3d7396a1ad8919458d447ebd8b",
-        "path": "aarch64/Packages/p/python3.12-3.12.16-2.4.hum1.aarch64.rpm",
-        "size": 34201,
+        "version": "3.12.16-2.5.hum1",
+        "sha256": "66f19a57e84648ccd40aef8a5cbf62e60ff10e48f7a14067328417f76b943c90",
+        "path": "aarch64/Packages/p/python3.12-3.12.16-2.5.hum1.aarch64.rpm",
+        "size": 34204,
         "license": "Python-2.0.1",
-        "upstream": "python3.12-3.12.16-2.4.hum1.src.rpm"
+        "upstream": "python3.12-3.12.16-2.5.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.12.16-2.4.hum1",
-        "sha256": "063f70c3d48b39771c4e72efaf5c75308fff00b07ea48f62a33b7b55ef39514d",
-        "path": "x86_64/Packages/p/python3.12-3.12.16-2.4.hum1.x86_64.rpm",
-        "size": 33968,
+        "version": "3.12.16-2.5.hum1",
+        "sha256": "d669dfed1f1214f9bb559cc9f8b216167713bbdf762bfd0dddfd1a5404534658",
+        "path": "x86_64/Packages/p/python3.12-3.12.16-2.5.hum1.x86_64.rpm",
+        "size": 33969,
         "license": "Python-2.0.1",
-        "upstream": "python3.12-3.12.16-2.4.hum1.src.rpm"
+        "upstream": "python3.12-3.12.16-2.5.hum1.src.rpm"
       }
     },
     "python3.12-libs": {
       "aarch64": {
-        "version": "3.12.16-2.4.hum1",
-        "sha256": "4577c1d4f11d9f4cfecb92281a1f55bf4f2a4c2ec1f73a0d1d3afd7d2599f2db",
-        "path": "aarch64/Packages/p/python3.12-libs-3.12.16-2.4.hum1.aarch64.rpm",
-        "size": 9702163,
+        "version": "3.12.16-2.5.hum1",
+        "sha256": "4d19bb093dc42949a7ef18a756fbdbf3e59815df0c422ea3a31f300a9ad25155",
+        "path": "aarch64/Packages/p/python3.12-libs-3.12.16-2.5.hum1.aarch64.rpm",
+        "size": 9702322,
         "license": "Python-2.0.1 AND CC0-1.0",
-        "upstream": "python3.12-3.12.16-2.4.hum1.src.rpm"
+        "upstream": "python3.12-3.12.16-2.5.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.12.16-2.4.hum1",
-        "sha256": "2f9ee5b9be43c1a1b3c7c6cae3f8fdadd18df1dc824217911325df4f90d1728c",
-        "path": "x86_64/Packages/p/python3.12-libs-3.12.16-2.4.hum1.x86_64.rpm",
-        "size": 9935834,
+        "version": "3.12.16-2.5.hum1",
+        "sha256": "53043e6215f845ed7844c3d4d661baf148fa6bd4974708acf0e55fbb013efb6c",
+        "path": "x86_64/Packages/p/python3.12-libs-3.12.16-2.5.hum1.x86_64.rpm",
+        "size": 9933331,
         "license": "Python-2.0.1 AND CC0-1.0",
-        "upstream": "python3.12-3.12.16-2.4.hum1.src.rpm"
+        "upstream": "python3.12-3.12.16-2.5.hum1.src.rpm"
       }
     },
     "python3.13": {
       "aarch64": {
-        "version": "3.13.18-1.6.hum1",
-        "sha256": "94f5ca7014cf4353d39a72aa8b6ad925f0283fa583492e9b54536c7bb22667ce",
-        "path": "aarch64/Packages/p/python3.13-3.13.18-1.6.hum1.aarch64.rpm",
-        "size": 35706,
+        "version": "3.13.18-1.7.hum1",
+        "sha256": "bc8a48e5490ee96f45560f96be83b3809de15f72aae8b6ab7d268cfbab83bd48",
+        "path": "aarch64/Packages/p/python3.13-3.13.18-1.7.hum1.aarch64.rpm",
+        "size": 35703,
         "license": "Python-2.0.1",
-        "upstream": "python3.13-3.13.18-1.6.hum1.src.rpm"
+        "upstream": "python3.13-3.13.18-1.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.13.18-1.6.hum1",
-        "sha256": "1c2929b48d66a6781e1e448bc40a10b16dc8bd0a881029a26d7f7b4d64e4dbd3",
-        "path": "x86_64/Packages/p/python3.13-3.13.18-1.6.hum1.x86_64.rpm",
-        "size": 35476,
+        "version": "3.13.18-1.7.hum1",
+        "sha256": "dc8fb803010f8f1626834b6c6f078034642cfb1305ba3ff21b90f3d5ffffe5dc",
+        "path": "x86_64/Packages/p/python3.13-3.13.18-1.7.hum1.x86_64.rpm",
+        "size": 35479,
         "license": "Python-2.0.1",
-        "upstream": "python3.13-3.13.18-1.6.hum1.src.rpm"
+        "upstream": "python3.13-3.13.18-1.7.hum1.src.rpm"
       }
     },
     "python3.13-libs": {
       "aarch64": {
-        "version": "3.13.18-1.6.hum1",
-        "sha256": "d2d70cad11e8d0dcb4fe6662fff2070a4e89500611a6a5aad6df5ec696c69da1",
-        "path": "aarch64/Packages/p/python3.13-libs-3.13.18-1.6.hum1.aarch64.rpm",
-        "size": 9898914,
+        "version": "3.13.18-1.7.hum1",
+        "sha256": "2af93dd2980581bdc7b5a747be8f58861c715ff5cb2a4021cb80d6f27a0974fa",
+        "path": "aarch64/Packages/p/python3.13-libs-3.13.18-1.7.hum1.aarch64.rpm",
+        "size": 9899556,
         "license": "Python-2.0.1 AND CC0-1.0 AND MIT AND BSD-3-Clause AND MIT-CMU AND HPND-SMC AND BSD-2-Clause AND dtoa AND Unicode-3.0",
-        "upstream": "python3.13-3.13.18-1.6.hum1.src.rpm"
+        "upstream": "python3.13-3.13.18-1.7.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.13.18-1.6.hum1",
-        "sha256": "8d64d4c87c81d0b377eda4d936a8681a3bc00499952a67cee0b12ee1475b4a1b",
-        "path": "x86_64/Packages/p/python3.13-libs-3.13.18-1.6.hum1.x86_64.rpm",
-        "size": 10148896,
+        "version": "3.13.18-1.7.hum1",
+        "sha256": "e174b031275c7fbcc9fd6f536a73b287748acac80ea0fb74713301b1e2e14ca5",
+        "path": "x86_64/Packages/p/python3.13-libs-3.13.18-1.7.hum1.x86_64.rpm",
+        "size": 10147010,
         "license": "Python-2.0.1 AND CC0-1.0 AND MIT AND BSD-3-Clause AND MIT-CMU AND HPND-SMC AND BSD-2-Clause AND dtoa AND Unicode-3.0",
-        "upstream": "python3.13-3.13.18-1.6.hum1.src.rpm"
+        "upstream": "python3.13-3.13.18-1.7.hum1.src.rpm"
       }
     },
     "readline": {
@@ -1102,20 +1082,20 @@
     },
     "sqlite-libs": {
       "aarch64": {
-        "version": "3.54.1-2.hum1",
-        "sha256": "4b731d32e3a3d36c68fb4f089956df9f0d97b74fbd02c9128f796b8a78b6b219",
-        "path": "aarch64/Packages/s/sqlite-libs-3.54.1-2.hum1.aarch64.rpm",
-        "size": 799889,
+        "version": "3.55.0-1.hum1",
+        "sha256": "c6d62b8fabfa44e551c62906ef03d18640e953ee62f283e537920dae3f93047e",
+        "path": "aarch64/Packages/s/sqlite-libs-3.55.0-1.hum1.aarch64.rpm",
+        "size": 827234,
         "license": "blessing",
-        "upstream": "sqlite-3.54.1-2.hum1.src.rpm"
+        "upstream": "sqlite-3.55.0-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.54.1-2.hum1",
-        "sha256": "5b66654df483982986e99bba626704af9f58f182ab25b5ccd232af7a53d1a7eb",
-        "path": "x86_64/Packages/s/sqlite-libs-3.54.1-2.hum1.x86_64.rpm",
-        "size": 850784,
+        "version": "3.55.0-1.hum1",
+        "sha256": "ee442fa9b71872c464042479bdaffab72cb410e97b3fb419ef2522b1ece2d904",
+        "path": "x86_64/Packages/s/sqlite-libs-3.55.0-1.hum1.x86_64.rpm",
+        "size": 881289,
         "license": "blessing",
-        "upstream": "sqlite-3.54.1-2.hum1.src.rpm"
+        "upstream": "sqlite-3.55.0-1.hum1.src.rpm"
       }
     },
     "systemd-libs": {

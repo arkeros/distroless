@@ -2,26 +2,26 @@
   "schema_version": 1,
   "repo": {
     "url": "https://nginx.org/packages/rhel/10",
-    "revision": "1795122955",
-    "repomd_sha256": "b9783518419cc45dea78722c2a1dec65927865d58e6c2c456c41482858a6b268"
+    "revision": "1796334798",
+    "repomd_sha256": "14a9b3e981dbe4c7b29be9ee6fd8a4a2fd99843bc58db71161026ae239a26a25"
   },
   "packages": {
     "nginx": {
       "aarch64": {
-        "version": "2:1.30.8-1.el10.ngx",
-        "sha256": "b3a56116cc1412b98dd3ab2a9a2e1048227439de902150ead67567ef2766a85c",
-        "path": "aarch64/RPMS/nginx-1.30.8-1.el10.ngx.aarch64.rpm",
-        "size": 1095410,
+        "version": "2:1.30.9-1.el10.ngx",
+        "sha256": "cd7ab757af8d69f87c73025e592beceb2e8f0f23853ffafe1091a8dcfb1bebee",
+        "path": "aarch64/RPMS/nginx-1.30.9-1.el10.ngx.aarch64.rpm",
+        "size": 1095438,
         "license": "2-clause BSD-like license",
-        "upstream": "nginx-1.30.8-1.el10.ngx.src.rpm"
+        "upstream": "nginx-1.30.9-1.el10.ngx.src.rpm"
       },
       "x86_64": {
-        "version": "2:1.30.8-1.el10.ngx",
-        "sha256": "52af6db4e6f80f3d3bf32dda974f39dd57990111fa0d0a47ea74f1e74d453ee0",
-        "path": "x86_64/RPMS/nginx-1.30.8-1.el10.ngx.x86_64.rpm",
-        "size": 1109170,
+        "version": "2:1.30.9-1.el10.ngx",
+        "sha256": "818f13b55be245ddf43af2cf9fa92aa52447080a33019d45f4a9422949760a7c",
+        "path": "x86_64/RPMS/nginx-1.30.9-1.el10.ngx.x86_64.rpm",
+        "size": 1108652,
         "license": "2-clause BSD-like license",
-        "upstream": "nginx-1.30.8-1.el10.ngx.src.rpm"
+        "upstream": "nginx-1.30.9-1.el10.ngx.src.rpm"
       }
     }
   }

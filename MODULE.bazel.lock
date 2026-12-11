@@ -1222,9 +1222,9 @@
         "bzlTransitiveDigest": "Ejfjy33K5VpYVQEZSw2Gsdzop00Gz4CvTAQ9F6nlFQk=",
         "usagesDigest": "Z2SQlaz/7d3bNMDLd1ezK0cWHwQUEjNzRFZeq5337Xo=",
         "recordedInputs": [
-          "FILE:@@//images/hummingbird.lock.json e7fdb66a8b7b462920e2d1d68ab1a5e0660021dbb24cc54ef4428d7ccb8752ec",
-          "FILE:@@//images/nginx/nginx-stable.hummingbird.lock.json 2012b502033d74e40fa4ac8231170c707f3cb4daf006578271154de0c491c776",
-          "FILE:@@//images/nginx/nginx-mainline.hummingbird.lock.json e24e95f6ce25bcfe93164519431dca10115c22016728ed23a82a7e2f5a5202ab"
+          "FILE:@@//images/hummingbird.lock.json 06c249afe1ab4fa71efe6c6ed8263dc92034e8b7cf0baa2181bbbe50d71b4ac0",
+          "FILE:@@//images/nginx/nginx-stable.hummingbird.lock.json 9c6d925f63628ce55f05eb5e3bc58679a09703f0e129c46a797e6410079488dd",
+          "FILE:@@//images/nginx/nginx-mainline.hummingbird.lock.json 1479e402289ba58149c26e57bde8f90a71ef4cbf6761f65646493a11fa65c44a"
         ],
         "generatedRepoSpecs": {
           "hummingbird__audit-libs__aarch64": {
@@ -1352,12 +1352,12 @@
             "attributes": {
               "package": "ca-certificates",
               "arch": "noarch",
-              "version": "2026.2.92_v9.0.319-2.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/c/ca-certificates-2026.2.92_v9.0.319-2.hum1.noarch.rpm",
-              "sha256": "ffab6a36dc08ddbe56bd4b67ed41233d09c43097261792d6aac9511b750e6cdc",
+              "version": "2026.2.94_v10.0.405-1.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/c/ca-certificates-2026.2.94_v10.0.405-1.hum1.noarch.rpm",
+              "sha256": "2e86adc5231730c309543e21a7225b3d37e7e2e7e9f9f0cf0117559e8cd1aed5",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "ca-certificates-2026.2.92_v9.0.319-2.hum1.src.rpm",
+              "upstream": "ca-certificates-2026.2.94_v10.0.405-1.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "repo": {
     "url": "https://nginx.org/packages/mainline/rhel/10",
-    "revision": "1796238960",
-    "repomd_sha256": "8feabff904018eadaa7ceeb487a8526cc8e24e2954344a9844932c197a4d5932"
+    "revision": "1796931553",
+    "repomd_sha256": "046a340cefdfc9d370d8b8903d8a971ba96085a960851e015030bafc18053cad"
   },
   "packages": {
     "nginx": {

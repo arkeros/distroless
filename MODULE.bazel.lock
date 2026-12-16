@@ -1222,7 +1222,7 @@
         "bzlTransitiveDigest": "Ejfjy33K5VpYVQEZSw2Gsdzop00Gz4CvTAQ9F6nlFQk=",
         "usagesDigest": "Z2SQlaz/7d3bNMDLd1ezK0cWHwQUEjNzRFZeq5337Xo=",
         "recordedInputs": [
-          "FILE:@@//images/hummingbird.lock.json aff54a1dda30715579e2cef09a1b0dd261ab4dc69df8cb0952dd5b6ab04c7c56",
+          "FILE:@@//images/hummingbird.lock.json 808d49ab34c68a1ed7669974e32545b1c1c1c13c03296062b257483f26744b18",
           "FILE:@@//images/nginx/nginx-stable.hummingbird.lock.json 9c6d925f63628ce55f05eb5e3bc58679a09703f0e129c46a797e6410079488dd",
           "FILE:@@//images/nginx/nginx-mainline.hummingbird.lock.json 1479e402289ba58149c26e57bde8f90a71ef4cbf6761f65646493a11fa65c44a"
         ],
@@ -1562,12 +1562,12 @@
             "attributes": {
               "package": "glibc",
               "arch": "aarch64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-2.43-9.8.hum1.aarch64.rpm",
-              "sha256": "19460f440c3dcbd0e672df1d2f0f39fb98a35bfe0fb6922886030737272c7e29",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-2.43-10.hum1.aarch64.rpm",
+              "sha256": "28dc5c90e61ec08b96a425150485864009e3d6edfd84cdba4549da8f7953c29f",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -1577,12 +1577,12 @@
             "attributes": {
               "package": "glibc",
               "arch": "x86_64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-2.43-9.8.hum1.x86_64.rpm",
-              "sha256": "86942c032653feda5d091550817a7b4a718188347b97d77bbc891cdcb0cf2e3a",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-2.43-10.hum1.x86_64.rpm",
+              "sha256": "da7c3ebbf1e5ae957a8c4ec683b8bc4aa9f86e689f749e517e296728a2e7e800",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -1592,12 +1592,12 @@
             "attributes": {
               "package": "glibc-all-langpacks",
               "arch": "aarch64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-all-langpacks-2.43-9.8.hum1.aarch64.rpm",
-              "sha256": "8ecb233d898ccbbcdc38c0ebe50019371bd8986fc8dde348904f544f613606d4",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-all-langpacks-2.43-10.hum1.aarch64.rpm",
+              "sha256": "54e77e84e9473b2cd7787a2e43152198e73cd100f24ae27167010e0eefdd9350",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -1607,12 +1607,12 @@
             "attributes": {
               "package": "glibc-all-langpacks",
               "arch": "x86_64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-all-langpacks-2.43-9.8.hum1.x86_64.rpm",
-              "sha256": "6e7105fc5e61ea2195c053f5115119641f352e7a4d5ca554a88a6c36ac0688c6",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-all-langpacks-2.43-10.hum1.x86_64.rpm",
+              "sha256": "eb4da44063c3ede60391305e09c37e1541626d32d9482fcb17d747a0af273bc4",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -1622,12 +1622,12 @@
             "attributes": {
               "package": "glibc-common",
               "arch": "aarch64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-common-2.43-9.8.hum1.aarch64.rpm",
-              "sha256": "c244c646f90a8685a2e6ea8fb87a50c7e9c956cdf4dbb430e4a3b662e200ba76",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-common-2.43-10.hum1.aarch64.rpm",
+              "sha256": "67ecd8b733eb8b95642bc0ff8a0c3d637def62719eff541c3c3980a0fa73c993",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -1637,12 +1637,12 @@
             "attributes": {
               "package": "glibc-common",
               "arch": "x86_64",
-              "version": "2.43-9.8.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-common-2.43-9.8.hum1.x86_64.rpm",
-              "sha256": "085cbfb0b0fc6834cf14a921c71c0511fd76c353d902571aca7927dce0d88fca",
+              "version": "2.43-10.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-common-2.43-10.hum1.x86_64.rpm",
+              "sha256": "a73ab04597ce9c741d2730f3022e815f0eb737a769b893d4dd5e6554c8f12844",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "glibc-2.43-9.8.hum1.src.rpm",
+              "upstream": "glibc-2.43-10.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -2147,12 +2147,12 @@
             "attributes": {
               "package": "libselinux",
               "arch": "aarch64",
-              "version": "3.12-1.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libselinux-3.12-1.hum1.aarch64.rpm",
-              "sha256": "f25b7fdfd1f79a32fc452cf64adec3b4976fa0527628a6f20f6e6239a62945a5",
+              "version": "3.12.1-1.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libselinux-3.12.1-1.hum1.aarch64.rpm",
+              "sha256": "f951a1b2ea14ea752e6a59b43046c466ae47d58b8dc8a8db04110845d756605f",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "libselinux-3.12-1.hum1.src.rpm",
+              "upstream": "libselinux-3.12.1-1.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -2162,12 +2162,12 @@
             "attributes": {
               "package": "libselinux",
               "arch": "x86_64",
-              "version": "3.12-1.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libselinux-3.12-1.hum1.x86_64.rpm",
-              "sha256": "53a43c27b7ac69aea797542467413466f70449a2c1f3d28a4235dfa3b399981d",
+              "version": "3.12.1-1.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libselinux-3.12.1-1.hum1.x86_64.rpm",
+              "sha256": "6b2c861e8f906b2464848a2f99e10c2167f336b347919e84b63c550ded00d909",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "libselinux-3.12-1.hum1.src.rpm",
+              "upstream": "libselinux-3.12.1-1.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -2177,12 +2177,12 @@
             "attributes": {
               "package": "libsepol",
               "arch": "aarch64",
-              "version": "3.12-1.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libsepol-3.12-1.hum1.aarch64.rpm",
-              "sha256": "190b62b9dd20ebaca144d490ea9dc6dbdb0845909f65c5219ff8988cd1d3e2ca",
+              "version": "3.12.1-1.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libsepol-3.12.1-1.hum1.aarch64.rpm",
+              "sha256": "9b920f6a65777051240b5e9fcf4ba324edb88cafe1a942f4e174c52dbe851b31",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "libsepol-3.12-1.hum1.src.rpm",
+              "upstream": "libsepol-3.12.1-1.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }
@@ -2192,12 +2192,12 @@
             "attributes": {
               "package": "libsepol",
               "arch": "x86_64",
-              "version": "3.12-1.hum1",
-              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libsepol-3.12-1.hum1.x86_64.rpm",
-              "sha256": "14ac5a835cb1ebfc3794f09105f981f1f7949e5ba428e3a3719c7d347c26f334",
+              "version": "3.12.1-1.hum1",
+              "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libsepol-3.12.1-1.hum1.x86_64.rpm",
+              "sha256": "1f9514e8be7e1ec90a20b7053352205befbafff7fb8107d1ea112b5e6121f873",
               "gpg_key": "@@//images:hummingbird-release.pgp",
               "purl_namespace": "hummingbird",
-              "upstream": "libsepol-3.12-1.hum1.src.rpm",
+              "upstream": "libsepol-3.12.1-1.hum1.src.rpm",
               "purl_distro": "hummingbird-1",
               "upstream_cpe": ""
             }

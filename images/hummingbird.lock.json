@@ -2,8 +2,8 @@
   "schema_version": 1,
   "repo": {
     "url": "https://koji-s3-cache.hummingbird-project.io/packages.redhat.com/api/pulp-content/public-hummingbird",
-    "revision": "1797339569",
-    "repomd_sha256": "2d3dce648027c37d275c2b2738ed3c08e1c3a180778d4dde68fa960641157f3e"
+    "revision": "1797399028",
+    "repomd_sha256": "e836dae3288b14a82ceb6abf2bb9e48f645d6acb84860ba80f58b38c9bbdca1b"
   },
   "packages": {
     "audit-libs": {
@@ -210,56 +210,56 @@
     },
     "glibc": {
       "aarch64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "19460f440c3dcbd0e672df1d2f0f39fb98a35bfe0fb6922886030737272c7e29",
-        "path": "aarch64/Packages/g/glibc-2.43-9.8.hum1.aarch64.rpm",
-        "size": 2065203,
+        "version": "2.43-10.hum1",
+        "sha256": "28dc5c90e61ec08b96a425150485864009e3d6edfd84cdba4549da8f7953c29f",
+        "path": "aarch64/Packages/g/glibc-2.43-10.hum1.aarch64.rpm",
+        "size": 2068712,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "86942c032653feda5d091550817a7b4a718188347b97d77bbc891cdcb0cf2e3a",
-        "path": "x86_64/Packages/g/glibc-2.43-9.8.hum1.x86_64.rpm",
-        "size": 2506860,
+        "version": "2.43-10.hum1",
+        "sha256": "da7c3ebbf1e5ae957a8c4ec683b8bc4aa9f86e689f749e517e296728a2e7e800",
+        "path": "x86_64/Packages/g/glibc-2.43-10.hum1.x86_64.rpm",
+        "size": 2510688,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       }
     },
     "glibc-all-langpacks": {
       "aarch64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "8ecb233d898ccbbcdc38c0ebe50019371bd8986fc8dde348904f544f613606d4",
-        "path": "aarch64/Packages/g/glibc-all-langpacks-2.43-9.8.hum1.aarch64.rpm",
-        "size": 18420146,
+        "version": "2.43-10.hum1",
+        "sha256": "54e77e84e9473b2cd7787a2e43152198e73cd100f24ae27167010e0eefdd9350",
+        "path": "aarch64/Packages/g/glibc-all-langpacks-2.43-10.hum1.aarch64.rpm",
+        "size": 18421557,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "6e7105fc5e61ea2195c053f5115119641f352e7a4d5ca554a88a6c36ac0688c6",
-        "path": "x86_64/Packages/g/glibc-all-langpacks-2.43-9.8.hum1.x86_64.rpm",
-        "size": 18420174,
+        "version": "2.43-10.hum1",
+        "sha256": "eb4da44063c3ede60391305e09c37e1541626d32d9482fcb17d747a0af273bc4",
+        "path": "x86_64/Packages/g/glibc-all-langpacks-2.43-10.hum1.x86_64.rpm",
+        "size": 18421585,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       }
     },
     "glibc-common": {
       "aarch64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "c244c646f90a8685a2e6ea8fb87a50c7e9c956cdf4dbb430e4a3b662e200ba76",
-        "path": "aarch64/Packages/g/glibc-common-2.43-9.8.hum1.aarch64.rpm",
-        "size": 378677,
+        "version": "2.43-10.hum1",
+        "sha256": "67ecd8b733eb8b95642bc0ff8a0c3d637def62719eff541c3c3980a0fa73c993",
+        "path": "aarch64/Packages/g/glibc-common-2.43-10.hum1.aarch64.rpm",
+        "size": 382278,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "2.43-9.8.hum1",
-        "sha256": "085cbfb0b0fc6834cf14a921c71c0511fd76c353d902571aca7927dce0d88fca",
-        "path": "x86_64/Packages/g/glibc-common-2.43-9.8.hum1.x86_64.rpm",
-        "size": 394620,
+        "version": "2.43-10.hum1",
+        "sha256": "a73ab04597ce9c741d2730f3022e815f0eb737a769b893d4dd5e6554c8f12844",
+        "path": "x86_64/Packages/g/glibc-common-2.43-10.hum1.x86_64.rpm",
+        "size": 397622,
         "license": "LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception",
-        "upstream": "glibc-2.43-9.8.hum1.src.rpm"
+        "upstream": "glibc-2.43-10.hum1.src.rpm"
       }
     },
     "gmp": {
@@ -562,38 +562,38 @@
     },
     "libselinux": {
       "aarch64": {
-        "version": "3.12-1.hum1",
-        "sha256": "f25b7fdfd1f79a32fc452cf64adec3b4976fa0527628a6f20f6e6239a62945a5",
-        "path": "aarch64/Packages/l/libselinux-3.12-1.hum1.aarch64.rpm",
-        "size": 111574,
+        "version": "3.12.1-1.hum1",
+        "sha256": "f951a1b2ea14ea752e6a59b43046c466ae47d58b8dc8a8db04110845d756605f",
+        "path": "aarch64/Packages/l/libselinux-3.12.1-1.hum1.aarch64.rpm",
+        "size": 111910,
         "license": "LicenseRef-Fedora-Public-Domain",
-        "upstream": "libselinux-3.12-1.hum1.src.rpm"
+        "upstream": "libselinux-3.12.1-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.12-1.hum1",
-        "sha256": "53a43c27b7ac69aea797542467413466f70449a2c1f3d28a4235dfa3b399981d",
-        "path": "x86_64/Packages/l/libselinux-3.12-1.hum1.x86_64.rpm",
-        "size": 116544,
+        "version": "3.12.1-1.hum1",
+        "sha256": "6b2c861e8f906b2464848a2f99e10c2167f336b347919e84b63c550ded00d909",
+        "path": "x86_64/Packages/l/libselinux-3.12.1-1.hum1.x86_64.rpm",
+        "size": 116983,
         "license": "LicenseRef-Fedora-Public-Domain",
-        "upstream": "libselinux-3.12-1.hum1.src.rpm"
+        "upstream": "libselinux-3.12.1-1.hum1.src.rpm"
       }
     },
     "libsepol": {
       "aarch64": {
-        "version": "3.12-1.hum1",
-        "sha256": "190b62b9dd20ebaca144d490ea9dc6dbdb0845909f65c5219ff8988cd1d3e2ca",
-        "path": "aarch64/Packages/l/libsepol-3.12-1.hum1.aarch64.rpm",
-        "size": 335368,
+        "version": "3.12.1-1.hum1",
+        "sha256": "9b920f6a65777051240b5e9fcf4ba324edb88cafe1a942f4e174c52dbe851b31",
+        "path": "aarch64/Packages/l/libsepol-3.12.1-1.hum1.aarch64.rpm",
+        "size": 335322,
         "license": "LGPL-2.1-or-later",
-        "upstream": "libsepol-3.12-1.hum1.src.rpm"
+        "upstream": "libsepol-3.12.1-1.hum1.src.rpm"
       },
       "x86_64": {
-        "version": "3.12-1.hum1",
-        "sha256": "14ac5a835cb1ebfc3794f09105f981f1f7949e5ba428e3a3719c7d347c26f334",
-        "path": "x86_64/Packages/l/libsepol-3.12-1.hum1.x86_64.rpm",
-        "size": 375549,
+        "version": "3.12.1-1.hum1",
+        "sha256": "1f9514e8be7e1ec90a20b7053352205befbafff7fb8107d1ea112b5e6121f873",
+        "path": "x86_64/Packages/l/libsepol-3.12.1-1.hum1.x86_64.rpm",
+        "size": 375649,
         "license": "LGPL-2.1-or-later",
-        "upstream": "libsepol-3.12-1.hum1.src.rpm"
+        "upstream": "libsepol-3.12.1-1.hum1.src.rpm"
       }
     },
     "libstdc++": {

@@ -302,3 +302,24 @@ http_file(
     sha256 = "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
     url = "https://raw.githubusercontent.com/sigstore/root-signing/main/targets/trusted_root.json",
 )
+
+# Sigstore's signing config: the Fulcio and Rekor endpoints a mirror signature
+# is made with. Without it, `cosign sign` and `cosign attest` fetch it from TUF
+# at publish time, into a cache every publish worker writes at once; workers
+# lost that race with "tuf refresh failed: failed to persist metadata" (bash
+# and static, run 50624092962). mirror_push passes this file and the trusted
+# root above to cosign, which then signs without TUF. Pinned, checked and
+# refreshed exactly like the trusted root: a stable URL, a sha256 taken from
+# TUF's signed targets.json (`signing_config.v0.2.json`, the target cosign
+# 3.1 asks TUF for), and a checksum failure the day Sigstore moves its
+# services.
+#
+# To refresh, as for the trusted root, then:
+#   curl -fsSL https://tuf-repo-cdn.sigstore.dev/$TGT.targets.json \
+#     | jq -r '.signed.targets["signing_config.v0.2.json"].hashes.sha256'
+http_file(
+    name = "sigstore_signing_config",
+    downloaded_file_path = "signing_config.v0.2.json",
+    sha256 = "9711a6d5375706957a4859af31c5866a4474f81f0544f9f4b76c9c4f4c8a539c",
+    url = "https://raw.githubusercontent.com/sigstore/root-signing/main/targets/signing_config.v0.2.json",
+)

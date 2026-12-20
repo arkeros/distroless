@@ -625,8 +625,11 @@ jobs:
           # starting cold on a fresh runner raced for it, and three lost with
           # "creating cached local store: resource temporarily unavailable"
           # (run 34349269584) — which needs_artifact rightly refuses to read
-          # as "no provenance". cosign is immune, --trusted-root keeps it off
-          # TUF altogether; slsa-verifier has no such flag.
+          # as "no provenance". cosign is kept off TUF altogether: it verifies
+          # with --trusted-root, and mirror_push's sign and attest targets pass
+          # --signing-config and --trusted-root (//oci:sigstore_signing_config),
+          # since the signing config was the one thing it still fetched, into
+          # one shared cache (run 50624092962). slsa-verifier has no such flag.
           #
           # So the cache is filled once, here, and every worker gets a copy
           # of its own. A warm cache holds a timestamp that stays valid for

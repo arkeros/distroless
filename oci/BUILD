@@ -3,6 +3,7 @@ load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_distroless//distroless:defs.bzl", "flatten")
 load("@rules_img_sbom//sbom:toolchain.bzl", "sbom_toolchain")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@tar.bzl", "tar")
 load(":cosign_policy.bzl", "CERTIFICATE_IDENTITY_REGEXP", "CERTIFICATE_OIDC_ISSUER", "PROVENANCE_BUILDER_ID", "PROVENANCE_SOURCE_URI")
 load(":elf_needs.bzl", "image_elf_needs_test")
@@ -46,6 +47,15 @@ copy_file(
     name = "sigstore_trusted_root",
     src = "@sigstore_trusted_root//file",
     out = "sigstore_trusted_root.json",
+    visibility = ["//visibility:public"],
+)
+
+# The Fulcio and Rekor endpoints mirror_push signs with, so that cosign signs
+# without TUF. See the http_file in //bazel/include:oci.MODULE.bazel.
+copy_file(
+    name = "sigstore_signing_config",
+    src = "@sigstore_signing_config//file",
+    out = "sigstore_signing_config.json",
     visibility = ["//visibility:public"],
 )
 
@@ -186,6 +196,19 @@ toolchain(
     name = "sbom",
     toolchain = ":sbom_toolchain",
     toolchain_type = "@rules_img//img:automatic_referrers_toolchain_type",
+)
+
+sh_test(
+    name = "cosign_off_tuf_test",
+    srcs = ["cosign_off_tuf_test.sh"],
+    args = [
+        "$(rootpath //images/static:static_sign)",
+        "$(rootpath //images/static:static_attest_sbom)",
+    ],
+    data = [
+        "//images/static:static_attest_sbom",
+        "//images/static:static_sign",
+    ],
 )
 
 bzl_library(

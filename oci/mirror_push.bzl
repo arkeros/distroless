@@ -39,6 +39,10 @@ def mirror_push(
       `<name>_push`        — `image_push` of the digest only (no tags) to
                              `<registry>/<repository_prefix>/<repository>`.
       `<name>_sign`        — `cosign sign --recursive --yes` against the pushed digest.
+                             It and every `_attest_*` pass the pinned
+                             `//oci:sigstore_signing_config` and
+                             `//oci:sigstore_trusted_root`, so cosign never
+                             reaches for TUF while publishing.
       `<name>_attest_sbom` — `cosign attest --type=cyclonedx --predicate=<sbom>` (only when `sbom` is set).
       `<name>_attest_vuln` — `cosign attest --type=vuln --predicate=<vulnerabilities>` (only when set).
       `<name>_attest_vex`  — `cosign attest --type=openvex --predicate=<vex>` (only when set).
@@ -120,6 +124,8 @@ def mirror_push(
         repository = full_url,
         tags = tags,
         visibility = visibility,
+        signing_config = Label("//oci:sigstore_signing_config"),
+        trusted_root = Label("//oci:sigstore_trusted_root"),
     )
 
     if sbom:
@@ -131,6 +137,8 @@ def mirror_push(
             predicate = sbom,
             tags = tags,
             visibility = visibility,
+            signing_config = Label("//oci:sigstore_signing_config"),
+            trusted_root = Label("//oci:sigstore_trusted_root"),
         )
 
     if vulnerabilities:
@@ -142,6 +150,8 @@ def mirror_push(
             predicate = vulnerabilities,
             tags = tags,
             visibility = visibility,
+            signing_config = Label("//oci:sigstore_signing_config"),
+            trusted_root = Label("//oci:sigstore_trusted_root"),
         )
 
     if vex:
@@ -153,6 +163,8 @@ def mirror_push(
             predicate = vex,
             tags = tags,
             visibility = visibility,
+            signing_config = Label("//oci:sigstore_signing_config"),
+            trusted_root = Label("//oci:sigstore_trusted_root"),
         )
 
     crane_tag(

@@ -175,6 +175,25 @@ def vulnerability_attestation(base, scan, vex = None):
             filter = _VEX_MERGE_FILTER,
         )
 
+# Names the operating system of an SBOM that doesn't, from the `distro`
+# qualifier its deb packages share (`debian-unstable`: `debian`, version
+# `unstable`). rules_img_sbom infers it from that qualifier only when the
+# version starts with a digit, as `hummingbird-1` does, so it names
+# Hummingbird but not the Debian unstable (sid) these images track. Trivy
+# reads no operating system package of an SBOM without one. It still knows
+# no advisories for sid, as it doesn't when it scans the image itself;
+# grype's matches are the same with it or without.
+_NAME_OS_FILTER = """
+if any(.components[]; .type == "operating-system") then .
+else
+  ([.components[] | (.purl // "") | select(startswith("pkg:deb/")) | capture("[?&]distro=(?<d>[^&]+)").d] | unique) as $distros
+  | if ($distros | length) == 1 then
+      ($distros[0] | capture("^(?<name>[^-]+)-(?<version>.+)$")) as $os
+      | .components += [{"bom-ref": ("os:" + $os.name + "@" + $os.version), type: "operating-system", name: $os.name, version: $os.version}]
+    else . end
+end
+""".strip()
+
 def _image_cyclonedx_impl(ctx):
     sbom = ctx.attr.image[ImageSbomInfo].sboms.get("cyclonedx")
     if sbom == None:
@@ -225,7 +244,7 @@ def image_sbom(name, image, licenses = None, licenses_format = None):
         name = name + "_clean",
         srcs = [":" + name + "_raw"],
         out = name + "_clean.json",
-        filter = '.components |= map(if (.purl // "") | test("^pkg:(rpm|deb)/") then .name |= sub("^[^/]+/"; "") else . end)',
+        filter = '.components |= map(if (.purl // "") | test("^pkg:(rpm|deb)/") then .name |= sub("^[^/]+/"; "") else . end) | ' + _NAME_OS_FILTER,
     )
 
     if not licenses:
@@ -363,4 +382,25 @@ def image_supply_chain(name, image, fail_on_severity = "high", ignore_cves = Non
         file1 = ":" + name + "_silent_zero_expected",
         file2 = ":" + name + "_silent_zero_violations",
         failure_message = "SBOM contains components with neither a secdb-routable purl (pkg:rpm|deb|apk) nor a `cpe` field. Attach a `cpe` attribute (@package_metadata//attributes:cpe.bzl) to its `package_metadata` target, as //images/nodejs:BUILD does.",
+    )
+
+    # The SBOM names its operating system. Trivy reads no operating system
+    # package of an SBOM that doesn't (it reports `family="none"` and zero
+    # packages), so a Trivy user would see an empty image.
+    jq(
+        name = name + "_operating_systems",
+        srcs = [":" + name + "_sbom"],
+        out = name + "_operating_systems.json",
+        filter = '[.components[] | select(.type == "operating-system")] | length > 0',
+    )
+    write_file(
+        name = name + "_operating_systems_expected",
+        out = name + "_operating_systems_expected.json",
+        content = ["true", ""],
+    )
+    diff_test(
+        name = name + "_sbom_test_names_os",
+        file1 = ":" + name + "_operating_systems_expected",
+        file2 = ":" + name + "_operating_systems",
+        failure_message = "The SBOM has no `operating-system` component. See `_NAME_OS_FILTER` in //oci:supply_chain.bzl.",
     )

@@ -24,10 +24,16 @@ SBOM was meant to replace.
 rules_img's SBOM of an index has a `container` component for each platform
 manifest, named by its digest, with that manifest's packages under it. A
 consumer of `ghcr.io/arkeros/distroless/*` built with rules_img now inherits
-the packages of exactly the platform it builds on. The SBOM of a Hummingbird
-image also names its `operating-system` (`hummingbird` 1), so grype knows the
-distro from the document rather than from purl qualifiers; a Debian image's
-does not name one.
+the packages of exactly the platform it builds on.
+
+Every SBOM also names its `operating-system`. rules_img_sbom infers it from
+the `distro` qualifier of the packages' purls, but only when the version
+starts with a digit: `hummingbird-1` gives `hummingbird` 1, while the
+`debian-unstable` of the Debian unstable (sid) these images track gives
+nothing. `image_sbom` names that one itself (`_NAME_OS_FILTER`: `debian`,
+version `unstable`), and `<image>_sbom_test_names_os` holds every image to it.
+Without the component Trivy reads no operating system package from the SBOM
+(`family="none"`, zero packages).
 
 ## Decisions
 
@@ -77,6 +83,11 @@ gates, the silent-zero gates and `nginx_cpe_canary_test` among them.
   image instead of the SBOM's path).
 - `_SILENT_ZERO_FILTER` exempts `container` and `operating-system`
   components, which are no packages.
+- Naming Debian unstable does not make Trivy find its vulnerabilities: Trivy
+  has no advisories for sid ("This OS version is not on the EOL list"), and
+  reports none on the SBOM, as it reports none scanning the image itself.
+  grype has a `debian:unstable` namespace, and finds the same 57 on
+  `bash_nonroot_debian` with the component as without it.
 - `.bazelrc` sets `push_automatic_referrers=disabled`: `mirror_push` attests
   the SBOM with cosign, and rules_img does not push its own as a referrer.
 - When rules_img_sbom reads the `cpe` attribute itself, the patch and the

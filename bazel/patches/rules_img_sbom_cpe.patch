@@ -1,0 +1,26 @@
+Report the `cpe` attribute of `package_metadata` in the image SBOM.
+
+img-sbom reads the purl and the license of each package_metadata but not
+its `cpe` attribute (@package_metadata//attributes:cpe.bzl, read by
+supplychain-go's GetCPEAttribute). Without it, a `pkg:generic/` package
+such as the nodejs.org tarball or an upstream nginx rpm has nothing grype
+can match it by, and the silent-zero gate (//oci:supply_chain.bzl) fails.
+
+Applied to the rules_img_sbom git_override in //bazel/include:oci.MODULE.bazel.
+Drop once rules_img_sbom reports the attribute itself.
+
+--- a/internal/bom/bazel.go	2026-12-20 11:42:02
++++ b/internal/bom/bazel.go	2026-12-20 11:42:02
+@@ -75,5 +75,12 @@
+ 	if license != nil {
+ 		component.Licenses = []License{{Attribute: license}}
+ 	}
++	cpes, err := supplychain.GetCPEAttribute(metadata)
++	if err != nil {
++		return Component{}, fmt.Errorf("reading the CPEs of %s: %w", node.Label, err)
++	}
++	if cpes != nil {
++		component.CPEs = append(component.CPEs, (*cpes)...)
++	}
+ 	return component, nil
+ }

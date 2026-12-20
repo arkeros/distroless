@@ -1,6 +1,7 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@container_structure_test//:defs.bzl", "container_structure_test")
 load("@package_metadata//:defs.bzl", "package_metadata")
+load("@package_metadata//attributes:cpe.bzl", "cpe")
 load("@rules_distroless//distroless:defs.bzl", "flatten")
 load("@rules_rpm//rpm:defs.bzl", "rpmdb_merge")
 load("@tar.bzl", "tar")
@@ -50,8 +51,16 @@ vex_document(
 [
     package_metadata(
         name = "node_metadata_{}".format(major),
-        cpe = "cpe:2.3:a:nodejs:node.js:{}:*:*:*:*:*:*:*".format(full_version),
+        attributes = [":node_cpe_{}".format(major)],
         purl = "pkg:generic/nodejs.org/node@{}".format(full_version),
+    )
+    for major, full_version in NODEJS_VERSIONS.items()
+]
+
+[
+    cpe(
+        name = "node_cpe_{}".format(major),
+        identifiers = ["cpe:2.3:a:nodejs:node.js:{}:*:*:*:*:*:*:*".format(full_version)],
     )
     for major, full_version in NODEJS_VERSIONS.items()
 ]

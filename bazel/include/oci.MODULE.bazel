@@ -1,5 +1,22 @@
-bazel_dep(name = "rules_img", version = "0.3.23")
-bazel_dep(name = "rules_img_tool", version = "0.3.23")
+bazel_dep(name = "rules_img", version = "0.3.28")
+bazel_dep(name = "rules_img_tool", version = "0.3.28")
+
+# Writes an SBOM for every image rules_img builds: //oci:sbom_toolchain.
+bazel_dep(name = "rules_img_sbom", version = "0.0.2")
+
+# Built from source, at the last commit to change it, so that it can carry
+# rules_img_sbom_cpe.patch: the released module downloads img-sbom prebuilt.
+# Building it from source takes the supplychain-go and syft overrides in
+# //bazel/include:go.MODULE.bazel.
+git_override(
+    module_name = "rules_img_sbom",
+    commit = "6e7f7ccbcad2715b0851fe3dbc80f514307fe8f4",
+    patch_strip = 1,
+    patches = ["//bazel/patches:rules_img_sbom_cpe.patch"],
+    remote = "https://github.com/bazel-contrib/rules_img.git",
+    strip_prefix = "modules/rules_img_sbom",
+)
+
 bazel_dep(name = "rules_distroless", version = "0.6.2")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
 bazel_dep(name = "grype.bzl", version = "0.1.0")
@@ -29,6 +46,7 @@ single_version_override(
 )
 
 register_toolchains(
+    "//oci:sbom",
     "//bazel/toolchains/cosign",
     "//bazel/toolchains/grype",
 )

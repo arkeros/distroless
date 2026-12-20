@@ -36,8 +36,6 @@ load("@gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary", "ga
 #
 # Both `cyclonedx.bzl` and `sbom.bzl` ship under a single `sbom` bzl_library
 # upstream; map gazelle's per-file import lookup to the same combined label.
-# gazelle:resolve bzl @supply_chain_tools//sbom:cyclonedx.bzl @supply_chain_tools//sbom
-# gazelle:resolve bzl @supply_chain_tools//sbom:sbom.bzl @supply_chain_tools//sbom
 
 # `bazel run //:format` rewrites every source file the formatters in
 # //tools/format know; `bazel build --config=lint //...` runs the linters in

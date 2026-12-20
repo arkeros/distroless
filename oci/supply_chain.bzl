@@ -10,8 +10,7 @@ load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@grype.bzl//grype:defs.bzl", "grype_scan", "grype_test")
 load("@jq.bzl//jq:jq.bzl", "jq")
-load("@supply_chain_tools//sbom:cyclonedx.bzl", "cyclonedx")
-load("@supply_chain_tools//sbom:sbom.bzl", "sbom")
+load("@rules_img//img:providers.bzl", "ImageSbomInfo")
 
 # Components are routable by grype iff their purl prefix matches one of
 # grype's ecosystem matchers (rpm/deb/apk for distro secdb; golang/npm/
@@ -30,9 +29,13 @@ load("@supply_chain_tools//sbom:sbom.bzl", "sbom")
 #
 # The matcher list is from grype/matcher/matchers.go's NewDefaultMatchers;
 # keep in lock-step if grype gains/drops matchers (cf. //bazel/modules/grype).
+#
+# The images themselves (a `container` per platform manifest of an index) and
+# the `operating-system` they run are no packages, and are exempt.
 _SILENT_ZERO_FILTER = """
 .components | map(
   select(
+    (.type != "container" and .type != "operating-system") and
     ((.purl // "") | test("^pkg:(rpm|deb|apk|alpm|bitnami|cargo|gem|golang|hex|maven|npm|nuget|pypi)/") | not) and
     ((.cpe // "") == "")
   )
@@ -97,8 +100,9 @@ _LICENSE_FILTERS = {
 # The report goes in whole, minus two things that are about the machine rather
 # than the image: grype's dump of its own configuration, which carries the
 # sandbox path it ran in, and the path of the SBOM it scanned, cut to the file
-# name. What the scanner *found* — matches, database, version — is as it wrote
-# it.
+# name. An SBOM that describes an image (rules_img's do) makes grype report the
+# image instead of the path, which is kept as it is. What the scanner *found* —
+# matches, database, version — is as it wrote it.
 #
 # The database is named by when it was built. That is the freshness a reader
 # needs, and it is what the pinned file in //bazel/include:oci.MODULE.bazel is
@@ -113,7 +117,7 @@ _VULN_ATTESTATION_FILTER = """
       uri: "https://grype.anchore.io/databases/v6",
       version: .descriptor.db.status.built
     },
-    result: (del(.descriptor.configuration) | .source.target |= (split("/") | last))
+    result: (del(.descriptor.configuration) | .source.target |= (if type == "string" then (split("/") | last) else . end))
   },
   metadata: {scanStartedOn: .descriptor.timestamp, scanFinishedOn: .descriptor.timestamp}
 }
@@ -171,58 +175,57 @@ def vulnerability_attestation(base, scan, vex = None):
             filter = _VEX_MERGE_FILTER,
         )
 
+def _image_cyclonedx_impl(ctx):
+    sbom = ctx.attr.image[ImageSbomInfo].sboms.get("cyclonedx")
+    if sbom == None:
+        fail("{} has no CycloneDX SBOM: register //oci:sbom, with \"cyclonedx\" in its formats".format(ctx.attr.image.label))
+    return [DefaultInfo(files = depset([sbom.sbom]))]
+
+_image_cyclonedx = rule(
+    implementation = _image_cyclonedx_impl,
+    doc = "The CycloneDX SBOM rules_img wrote for `image` (//oci:sbom_toolchain).",
+    attrs = {
+        "image": attr.label(mandatory = True, providers = [ImageSbomInfo]),
+    },
+)
+
 def image_sbom(name, image, licenses = None, licenses_format = None):
-    """Attach a CycloneDX SBOM to an OCI image, without CVE scanning or gating.
+    """The CycloneDX SBOM of an OCI image, as `mirror_push` attests it.
 
-    Lighter-weight counterpart to `image_supply_chain` for cases where the SBOM
-    is the only supply-chain artifact needed (e.g. the index target of a
-    multi-arch image, where per-arch CVE testing already happens via `oci_image`
-    and the index just needs a unified SBOM for `mirror_push`'s SBOM attestation).
+    The SBOM is the one rules_img writes for every image (//oci:sbom_toolchain):
+    the `package_metadata` of the image's layers, merged by purl. For an image
+    index it lists every platform manifest, each with the packages it ships,
+    so an image built on one platform of it can inherit just those.
 
-    Generates `name` (CycloneDX 1.6 JSON), with `<name>_raw`, `<name>_predupe`
-    and `<name>_clean` as the steps on the way.
+    Generates `name` (CycloneDX JSON), with `<name>_raw` and `<name>_clean`
+    as the steps on the way.
 
     Args:
       name: The SBOM target.
-      image: Label of the OCI image. Same reachability requirements as
-        `image_supply_chain` — transitive deps must carry `PackageMetadataInfo`.
+      image: Label of the OCI image (`image_manifest` or `image_index`).
       licenses: Optional lockfile-derived licence source, joined into the
         SBOM's components by package name.
       licenses_format: "deb" or "rpm", the shape of `licenses`.
     """
-    sbom(name = name + "_raw", target = image)
-    cyclonedx(name = name + "_predupe", sbom = ":" + name + "_raw")
+    _image_cyclonedx(name = name + "_raw", image = image)
 
-    # supply_chain_tools' cyclonedx tool emits one component per
-    # `PackageMetadataInfo`-bearing target it walks, deduping only by metadata
-    # file path. Two cleanup passes here:
-    #
-    # 1. A package shipped through multiple flatten layers (e.g. libc6 in
-    #    both the cc base and the nginx layer) ends up as duplicate components
-    #    with identical purls. Collapse by purl so consumers see one row per
-    #    distinct package; sorted-by-purl ordering is deterministic.
-    #
-    # 2. The cyclonedx tool synthesizes `component.name` as
-    #    `<purl-namespace>/<purl-name>` ("debian/nginx" rather than "nginx",
-    #    "hummingbird/glibc" rather than "glibc"), which prevents grype's
-    #    dpkg/rpm matcher from doing an exact-direct-match against the
-    #    Security Tracker secdb: syft reads the prefixed name into `pkg.Name`,
-    #    the tracker has no "debian/nginx" or "hummingbird/glibc" entry, and
-    #    the `upstream=<source>` fallback only kicks in when source != name
-    #    (grype's handleDefaultUpstream filters name-equals-upstream
-    #    qualifiers — package.go:492). Strip the prefix on rpm+deb components
-    #    so source==name packages (nginx, bash, busybox, glibc, ...) get the
-    #    same tracker coverage that `grype <image>` already gives consumers
-    #    via /var/lib/dpkg/status.d or /usr/lib/sysimage/rpm/rpmdb.sqlite.
-    #
-    # Note: rules_rpm tool-side Go module deps don't need filtering here —
-    # `gather_metadata` is taught to skip them via
-    # //bazel/patches:supply_chain_tools_rule_filters_rpm.patch.
+    # rules_img_sbom names a component `<purl-namespace>/<purl-name>`
+    # ("debian/nginx" rather than "nginx", "hummingbird/glibc" rather than
+    # "glibc"), which prevents grype's dpkg/rpm matcher from doing an
+    # exact-direct-match against the Security Tracker secdb: syft reads the
+    # prefixed name into `pkg.Name`, the tracker has no "debian/nginx" or
+    # "hummingbird/glibc" entry, and the `upstream=<source>` fallback only
+    # kicks in when source != name (grype's handleDefaultUpstream filters
+    # name-equals-upstream qualifiers — package.go:492). Strip the prefix on
+    # rpm+deb components so source==name packages (nginx, bash, busybox,
+    # glibc, ...) get the same tracker coverage that `grype <image>` already
+    # gives consumers via /var/lib/dpkg/status.d or
+    # /usr/lib/sysimage/rpm/rpmdb.sqlite.
     jq(
         name = name + "_clean",
-        srcs = [":" + name + "_predupe"],
+        srcs = [":" + name + "_raw"],
         out = name + "_clean.json",
-        filter = '.components |= (map(if (.purl // "") | test("^pkg:(rpm|deb)/") then .name |= sub("^[^/]+/"; "") else . end) | unique_by(.purl))',
+        filter = '.components |= map(if (.purl // "") | test("^pkg:(rpm|deb)/") then .name |= sub("^[^/]+/"; "") else . end)',
     )
 
     if not licenses:
@@ -269,10 +272,10 @@ def image_supply_chain(name, image, fail_on_severity = "high", ignore_cves = Non
 
     Args:
       name: Prefix of every generated target; by convention the image's name.
-      image: Label of the OCI image. Must be reachable from supply_chain_tools'
-        gather_metadata aspect — its transitive deps must carry
-        `PackageMetadataInfo` (Go modules via gazelle, .deb via rules_distroless's
-        package_metadata patch).
+      image: Label of the OCI image. What its SBOM lists is what its layers'
+        transitive deps declare in `PackageMetadataInfo` (Go modules via
+        gazelle, .deb via rules_distroless's package_metadata patch, .rpm via
+        rules_rpm).
       fail_on_severity: Threshold for `<name>_cve_test`. Default "high".
       ignore_cves: List of CVE IDs to allow-list (flat). Prefer `vex` for
         anything with a defensible justification.
@@ -359,5 +362,5 @@ def image_supply_chain(name, image, fail_on_severity = "high", ignore_cves = Non
         name = name + "_cve_test_silent_zero",
         file1 = ":" + name + "_silent_zero_expected",
         file2 = ":" + name + "_silent_zero_violations",
-        failure_message = "SBOM contains components with neither a secdb-routable purl (pkg:rpm|deb|apk) nor a `cpe` field. See //bazel/patches:package_metadata_cpe.patch for how to attach `cpe=...` to a `package_metadata` target.",
+        failure_message = "SBOM contains components with neither a secdb-routable purl (pkg:rpm|deb|apk) nor a `cpe` field. Attach a `cpe` attribute (@package_metadata//attributes:cpe.bzl) to its `package_metadata` target, as //images/nodejs:BUILD does.",
     )

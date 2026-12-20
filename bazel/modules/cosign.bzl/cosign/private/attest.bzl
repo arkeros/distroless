@@ -45,6 +45,23 @@ _attrs = {
         allow_single_file = True,
         doc = "Label of the predicate file (e.g. SLSA provenance JSON, CycloneDX SBOM).",
     ),
+    "signing_config": attr.label(
+        allow_single_file = [".json"],
+        doc = (
+            "A Sigstore signing config (`signing_config.v0.2.json`): the Fulcio " +
+            "and Rekor endpoints to sign with. Passed as `--signing-config`, so " +
+            "cosign does not fetch it from TUF, whose on-disk cache concurrent " +
+            "cosign processes race to write. Set it together with `trusted_root`."
+        ),
+    ),
+    "trusted_root": attr.label(
+        allow_single_file = [".json"],
+        doc = (
+            "A Sigstore trusted root (`trusted_root.json`), passed as " +
+            "`--trusted-root`: what cosign checks the signature against after " +
+            "signing, without fetching it from TUF."
+        ),
+    ),
     "_attest_sh_tpl": attr.label(
         default = "//cosign/private:attest.sh.tpl",
         allow_single_file = True,
@@ -54,6 +71,17 @@ _attrs = {
 def _validate_repository(repository):
     if repository.find(":") != -1 or repository.find("@") != -1:
         fail("`repository` must not contain a tag or digest, got: {}".format(repository))
+
+def _trust_args(ctx):
+    """`--signing-config` and `--trusted-root`, and the files they name."""
+    args, files = [], []
+    if bool(ctx.file.signing_config) != bool(ctx.file.trusted_root):
+        fail("{}: set `signing_config` and `trusted_root` together; with only one, cosign still fetches the other from TUF".format(ctx.label))
+    if ctx.file.signing_config:
+        args.extend(["--signing-config", ctx.file.signing_config.short_path])
+        args.extend(["--trusted-root", ctx.file.trusted_root.short_path])
+        files.extend([ctx.file.signing_config, ctx.file.trusted_root])
+    return args, files
 
 def _cosign_attest_impl(ctx):
     if ctx.attr.repository:
@@ -76,6 +104,8 @@ def _cosign_attest_impl(ctx):
     ]
     if ctx.attr.repository:
         fixed_args.extend(["--repository", ctx.attr.repository])
+    trust_args, trust_files = _trust_args(ctx)
+    fixed_args.extend(trust_args)
 
     executable = ctx.actions.declare_file("cosign_attest_{}.sh".format(ctx.label.name))
     ctx.actions.expand_template(
@@ -89,7 +119,7 @@ def _cosign_attest_impl(ctx):
         },
     )
 
-    runfiles = ctx.runfiles(files = [digest_file, ctx.file.predicate])
+    runfiles = ctx.runfiles(files = [digest_file, ctx.file.predicate] + trust_files)
     runfiles = runfiles.merge(cosign.default.default_runfiles)
 
     return [

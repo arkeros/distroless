@@ -100,6 +100,8 @@ reproducibility validator in `.bazelrc` now rejects at build time.
 | `transparency log entry not found` | Signed with `--tlog-upload=false` | We never do; check the invocation |
 | Verify succeeds locally, fails in CI | Runner has no egress to `rekor.sigstore.dev`, or (slsa-verifier only) to `tuf-repo-cdn.sigstore.dev` | cosign in CI uses the pinned root from `//oci:sigstore_trusted_root` and makes no TUF request; slsa-verifier still does |
 | `http_file` checksum mismatch for `sigstore_trusted_root` in CI | Sigstore published a new trusted root | Bump the pin in `bazel/include/oci.MODULE.bazel` per its comment; this fixes CI and the Directory together |
+| `http_file` checksum mismatch for `sigstore_signing_config` in CI | Sigstore changed its signing services (a new Fulcio or Rekor) | Bump the pin in `bazel/include/oci.MODULE.bazel` per its comment, and check `sigstore_trusted_root` in the same change: a new service usually brings a new root |
+| `cosign sign` or `cosign attest` fails with `error getting signing config from TUF` | A signer was built without `signing_config`/`trusted_root`, so cosign fetched them from TUF into a cache the publish workers share | Sign through `mirror_push`, which passes both; `//oci:cosign_off_tuf_test` checks it |
 
 ## When something looks wrong
 

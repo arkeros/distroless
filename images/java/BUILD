@@ -1,6 +1,7 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@container_structure_test//:defs.bzl", "container_structure_test")
 load("@package_metadata//:defs.bzl", "package_metadata")
+load("@package_metadata//attributes:cpe.bzl", "cpe")
 load("@rules_distroless//distroless:defs.bzl", "flatten")
 load("@rules_rpm//rpm:defs.bzl", "rpmdb_merge")
 load("@tar.bzl", "mutate", "tar")
@@ -51,10 +52,18 @@ vex_document(
 [
     package_metadata(
         name = "java_metadata_{}".format(major),
-        cpe = "cpe:2.3:a:oracle:openjdk:{}:*:*:*:*:*:*:*".format(version),
+        attributes = [":java_cpe_{}".format(major)],
         purl = "pkg:generic/adoptium/temurin@{}+{}".format(version, build),
     )
     for major, (version, build) in JAVA_VERSIONS.items()
+]
+
+[
+    cpe(
+        name = "java_cpe_{}".format(major),
+        identifiers = ["cpe:2.3:a:oracle:openjdk:{}:*:*:*:*:*:*:*".format(version)],
+    )
+    for major, (version, _) in JAVA_VERSIONS.items()
 ]
 
 # Per-(version, arch) Temurin tree at /jre/. Mirrors nodejs's /nodejs/

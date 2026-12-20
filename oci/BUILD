@@ -2,6 +2,7 @@ load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_distroless//distroless:defs.bzl", "flatten")
+load("@rules_img_sbom//sbom:toolchain.bzl", "sbom_toolchain")
 load("@tar.bzl", "tar")
 load(":cosign_policy.bzl", "CERTIFICATE_IDENTITY_REGEXP", "CERTIFICATE_OIDC_ISSUER", "PROVENANCE_BUILDER_ID", "PROVENANCE_SOURCE_URI")
 load(":elf_needs.bzl", "image_elf_needs_test")
@@ -141,7 +142,8 @@ bzl_library(
     visibility = ["//visibility:public"],
     deps = [
         "@grype.bzl//grype:defs",
-        "@supply_chain_tools//sbom",
+        "@jq.bzl//jq",
+        "@rules_img//img:providers",
     ],
 )
 
@@ -164,6 +166,26 @@ bzl_library(
     srcs = ["created_timestamp.bzl"],
     visibility = ["//visibility:public"],
     deps = ["@jq.bzl//jq:jq"],
+)
+
+# The SBOM rules_img writes for every image (`--output_groups=sbom`), from the
+# `package_metadata` of the layers' dependencies alone: no syft scan of the
+# layers. An index's SBOM aggregates its manifests' packages, each under the
+# manifest it belongs to, so an image built on one platform of it inherits
+# only that platform's.
+sbom_toolchain(
+    name = "sbom_toolchain",
+    formats = ["cyclonedx"],
+    sources = [
+        "base_sbom",
+        "package_metadata",
+    ],
+)
+
+toolchain(
+    name = "sbom",
+    toolchain = ":sbom_toolchain",
+    toolchain_type = "@rules_img//img:automatic_referrers_toolchain_type",
 )
 
 bzl_library(

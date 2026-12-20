@@ -103,3 +103,7 @@ try-import %workspace%/.bazelrc.user
 # graph to Aspect from the machine evaluating it. Off, with the variable the
 # module documents honouring, so neither CI nor a laptop reports anywhere.
 common --repo_env=DO_NOT_TRACK=1
+
+# Images get an SBOM (//oci:sbom), but pushes don't carry it as a referrer yet:
+# mirror_push attests the SBOM with cosign.
+common --@rules_img//img/settings:push_automatic_referrers=disabled

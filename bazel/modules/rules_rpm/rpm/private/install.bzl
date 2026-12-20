@@ -165,12 +165,13 @@ def _rpm_package_repo_impl(rctx):
         cpe = ""
 
     # `package_metadata(purl=...)` + `package(default_package_metadata=...)`
-    # surfaces the rpm's identity to supply_chain_tools' gather_metadata
-    # aspect. Without this, the image SBOM lists rpm-extract's Go module deps
+    # surfaces the rpm's identity to the gather_metadata aspect rules_img's
+    # SBOM toolchain walks (//oci:sbom_toolchain). Without this, the image SBOM lists rpm-extract's Go module deps
     # as components instead of the actual rpm packages — see
     # //images/common:package.BUILD.tmpl for the apt-side analogue.
     rctx.file("BUILD.bazel", """
 load("@package_metadata//:defs.bzl", "package_metadata")
+load("@package_metadata//attributes:cpe.bzl", "cpe")
 load("@rules_rpm//rpm/private:per_package.bzl", "rpm_package")
 
 package(
@@ -182,10 +183,19 @@ exports_files(["package.rpm"])
 
 package_metadata(
     name = "package_metadata",
-    cpe = {cpe},
+    attributes = [":cpe"] if {cpe} else [],
     purl = {purl},
     visibility = ["//visibility:public"],
 )
+
+[
+    cpe(
+        name = "cpe",
+        identifiers = [identifier],
+    )
+    for identifier in [{cpe}]
+    if identifier
+]
 
 rpm_package(
     name = "package",

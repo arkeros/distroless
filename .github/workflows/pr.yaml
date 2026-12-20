@@ -23,6 +23,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # A build that misses the disk cache (a rules_go or rules_img bump
+      # changes every action key) runs the runner out of disk: the restored
+      # cache, the new outputs and the test sandboxes all live on /, and
+      # #269's runs died of "No space left on device". The toolchains the
+      # image preinstalls for other stacks (.NET, Android, GHC, CodeQL) are
+      # the largest thing on / that nothing here uses. Before `Set up Bazel`,
+      # so the restored cache has the room; `df` logs what is left.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - name: Set up Bazel
         uses: bazel-contrib/setup-bazel@0.19.1
         with:

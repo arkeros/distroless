@@ -89,7 +89,7 @@
   </div>
   {{end}}
 
-  <p class="footnote">A scan is a statement about a moment: what one scanner, with one database, matched against this build's SBOM. A vulnerability published after that database was built is not on this page. The verdict on a suppressed finding is this project's, made on the record in a VEX statement; the scanner's own record is the download.</p>
+  <p class="footnote">A scan is a statement about a moment: what one scanner, with one database, matched against this build's SBOM. A vulnerability published after that database was built is not on this page. The verdict on a suppressed finding is this project's, made on the record in a VEX statement; the scanner's own record is the download. Another scanner can find nothing here without having looked: Trivy has no advisories for Debian unstable and does not support Hummingbird (<a href="https://github.com/arkeros/distroless/blob/main/docs/images.md#which-scanners-see-what">which scanners see what</a>).</p>
 </main>
 <script src="{{asset "directory.mjs"}}" type="module"></script>
 </body>

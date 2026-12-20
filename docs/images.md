@@ -133,6 +133,31 @@ cosign verify-attestation \
 
 Note that `cosign tree` and `oras discover` will *not* tell you which referrer is the SBOM — under cosign 3.x's bundle format every referrer is labelled `https://sigstore.dev/cosign/sign/v1` at the discovery layer, with the actual `predicateType` (`cyclonedx.org/bom`, `slsa.dev/provenance/v0.2`, etc.) one indirection deeper inside the DSSE envelope. `cosign verify-attestation --type=…` is the only built-in tool that reads that deep, which is why the recipes above all start there rather than picking a leaf digest by hand.
 
+## Which scanners see what
+
+The scan we attest is grype's, and grype is the scanner to check these images
+with. Other scanners can report a clean image that they never looked into:
+
+| Scanner | Debian images (unstable) | Hummingbird images |
+|---|---|---|
+| [grype](https://github.com/anchore/grype) | Matched against Debian's security tracker for `unstable` | Matched against Hummingbird's secdb |
+| [Trivy](https://github.com/aquasecurity/trivy) | **Reports nothing.** Detects Debian `forky/sid` in the image (`unstable` from an SBOM that names it) and its packages, warns `This OS version is not on the EOL list`, and has no advisories for it | **Reports nothing.** Detects `hummingbird`, warns `Unsupported os`, and doesn't scan its packages |
+
+Measured on the `bash` images with grype 0.118.0 (database of 2026-11-25)
+and Trivy 0.77.0: grype matched 57 vulnerabilities in the Debian image's SBOM
+and 17 in the Hummingbird one's; Trivy found none in either SBOM, nor in the
+Debian image itself.
+
+The Debian images track unstable (sid) so that fixes Debian doesn't backport
+to stable reach them as soon as upstream ships them (see
+`images/debian.yaml`); Trivy's database covers numbered releases only.
+Trivy has no Hummingbird support yet: the work in progress,
+[aquasecurity/trivy#10457](https://github.com/aquasecurity/trivy/pull/10457),
+detects the OS and lists its packages, and leaves vulnerabilities out of
+scope. A scanner that reports zero on these images is only telling you
+something if it says which OS it matched against. What to do about it is
+[#270](https://github.com/arkeros/distroless/issues/270).
+
 ## Inspect referrers directly
 
 Useful for debugging — what's actually attached to a digest:

@@ -76,6 +76,11 @@ route what it was looking at. See
 [`//oci:supply_chain.bzl`](./oci/supply_chain.bzl) and
 [ADR 0007](./docs/adr/0007-hummingbird-rpm-base.md).
 
+The scanner is [grype](https://github.com/anchore/grype). Trivy reports
+nothing on these images: it has no advisories for the Debian unstable the
+Debian images track, and doesn't support Hummingbird. See
+[which scanners see what](./docs/images.md#which-scanners-see-what).
+
 The vocabulary these docs use is fixed in [CONTEXT.md](./CONTEXT.md), and the
 decisions behind it live in [docs/adr/](./docs/adr/).
 

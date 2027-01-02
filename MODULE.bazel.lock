@@ -778,14 +778,14 @@
     "@@grype.bzl+//grype:extensions.bzl%grype_database": {
       "general": {
         "bzlTransitiveDigest": "E69de1QsaTVlPLDE3A8bjoHGeN2y0nzhHkVjXsPB8rE=",
-        "usagesDigest": "kNudAZUpe5g3kp/X3d9GPgPkXtN8MCeGVfJIZ1z5zI4=",
+        "usagesDigest": "LsfkD76Xs+kGw2EstGUXVnlqcTg6qwcKEP2t5V9DRdE=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "grype_database": {
             "repoRuleId": "@@grype.bzl+//grype:database.bzl%grype_database_archive",
             "attributes": {
-              "url": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-24T00:23:39Z_1795587741.tar.zst",
-              "sha256": "8a5df903f7a5362233738dbf4f4b1066e6b121e4da881e596f2fc7ec81fdd3aa"
+              "url": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2027-01-01T00:21:05Z_1798870707.tar.zst",
+              "sha256": "235df896b6272c7cea57eb6845c0ea013d4768afbf25e904fb900ad8bbd01469"
             }
           }
         }
